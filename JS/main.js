@@ -67,6 +67,10 @@ function renderToDo(todo) {
   checked.innerHTML = '<i class="fas fa-check"></i>';
   checked.classList.add("check-btn", `${savedTheme}-button`);
   toDoDiv.appendChild(checked);
+  const edited = document.createElement("button");
+  edited.innerHTML = '<i class="fas fa-pen"></i>';
+  edited.classList.add("edit-btn", `${savedTheme}-button`);
+  toDoDiv.appendChild(edited);
   const deleted = document.createElement("button");
   deleted.innerHTML = '<i class="fas fa-trash"></i>';
   deleted.classList.add("delete-btn", `${savedTheme}-button`);
@@ -91,6 +95,20 @@ function updateLocalTodos(todoItem) {
     localStorage.setItem("todos", JSON.stringify(todos));
   }
 }
+function updateLocalTodoText(todoItem, newText) {
+  let todos;
+  if (localStorage.getItem("todos") === null) {
+    todos = [];
+  } else {
+    todos = JSON.parse(localStorage.getItem("todos"));
+  }
+  const oldText = Array.from(todoItem.children).find(child => child.classList.contains("todo-item"))?.innerText;
+  const todoIndex = todos.findIndex((item) => item.text === oldText);
+  if (todoIndex !== -1) {
+    todos[todoIndex].text = newText;
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }
+}
 function deletecheck(event) {
   const item = event.target;
   if (item.classList[0] === "delete-btn") {
@@ -105,6 +123,47 @@ function deletecheck(event) {
     todoItem.classList.toggle("completed");
     // Find the corresponding todo item in local storage and update its completion status
     updateLocalTodos(todoItem);
+  }
+  if (item.classList[0] === "edit-btn") {
+    const todoItem = item.parentElement;
+    const todoItemText = todoItem.children[0];
+    const currentText = todoItemText.innerText;
+    
+    // Create input field
+    const editInput = document.createElement("input");
+    editInput.type = "text";
+    editInput.value = currentText;
+    editInput.classList.add("edit-input", `${savedTheme}-input`);
+    
+    // Replace li with input
+    todoItem.replaceChild(editInput, todoItemText);
+    editInput.focus();
+    editInput.select();
+    
+    // Save on Enter key
+    const saveEdit = function(e) {
+      if (e.key === "Enter" || e.type === "blur") {
+        const newText = editInput.value.trim();
+        if (newText === "") {
+          editInput.value = currentText;
+        } else {
+          todoItemText.innerText = newText;
+          updateLocalTodoText(todoItem, newText);
+        }
+        todoItem.replaceChild(todoItemText, editInput);
+        editInput.removeEventListener("keydown", saveEdit);
+        editInput.removeEventListener("blur", saveEdit);
+      }
+      // Cancel on Escape key
+      if (e.key === "Escape") {
+        todoItem.replaceChild(todoItemText, editInput);
+        editInput.removeEventListener("keydown", saveEdit);
+        editInput.removeEventListener("blur", saveEdit);
+      }
+    };
+    
+    editInput.addEventListener("keydown", saveEdit);
+    editInput.addEventListener("blur", saveEdit);
   }
 }
 function removeLocalTodos(todo) {
@@ -139,9 +198,14 @@ function changeTheme(color) {
         button.className = `check-btn ${color}-button`;
       } else if (item === "delete-btn") {
         button.className = `delete-btn ${color}-button`;
+      } else if (item === "edit-btn") {
+        button.className = `edit-btn ${color}-button`;
       } else if (item === "todo-btn") {
         button.className = `todo-btn ${color}-button`;
       }
     });
+  });
+  document.querySelectorAll(".edit-input").forEach((input) => {
+    input.className = `edit-input ${color}-input`;
   });
 }

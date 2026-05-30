@@ -143,7 +143,7 @@ form input {
     border: none;
     outline: none;
     /* border-radius: 15; */
-    border-top-left-radius: 17px;
+    /* border-top-left-radius: 17px; */
     border-bottom-left-radius: 17px;
     max-width: 500px;
     transition: background-color 200ms ease-in-out;
@@ -236,7 +236,7 @@ form button {
     padding: 10px;
     font-size: 17px;
     border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
+    /* border-bottom-right-radius: 15px; */
     min-width: 100px;
 }
 
@@ -263,7 +263,7 @@ form button {
     justify-content: space-between;
     align-items: center;
     padding: 0.25em 0.5em;
-    border-radius: 30px;
+    border-radius: 0px 10px 0 10px;
     transition: background-color 200ms ease-in-out;
 }
 
@@ -292,12 +292,12 @@ form button {
     overflow-wrap: anywhere;
 }
 
-.check-btn, .delete-btn {
+.check-btn, .delete-btn, .edit-btn {
     font-size: 19px;
     cursor: pointer;
     width: 2em;
     height: 2em;
-    border-radius: 80%;
+     border-radius: 0px 10px 0 10px;
     margin: 0 5px;
 }
 
@@ -305,7 +305,33 @@ form button {
     padding: 0rem 0.5rem;
 }
 
-.fa-trash, .fa-check { 
+.edit-input {
+    padding: 5px 10px;
+    font-size: 17px;
+    border: none;
+    outline: none;
+     border-radius: 0px 10px 0 10px;
+    flex: 1;
+    margin: 0 5px;
+    transition: background-color 200ms ease-in-out;
+}
+
+.edit-input.standard-input {
+    background-color: #181a1a;
+    color: rgb(247, 226, 223);
+}
+
+.edit-input.light-input {
+    background-color: #8a8d90;
+    color: #1a150e;
+}
+
+.edit-input.darker-input {
+    background-color: #003547;
+    color: white;
+}
+
+.fa-trash, .fa-check, .fa-pen { 
     pointer-events: none;
 }
 
@@ -365,15 +391,60 @@ form button {
     }
 
     form input {
-        border-radius: 17px;
+         border-radius: 0px 10px 0 10px;
     }
 
     form button {
-        border-radius: 15px;
+         border-radius: 0px 10px 0 10px;
         margin-top: 15px;
         width: 50%;
     }
     form > button.light-button {
         box-shadow: 0 0 5px lightgray;
+    }
+}
+
+/* Footer Styling */
+#footer {
+    margin-top: auto;
+    padding: 2rem 1rem;
+    text-align: center;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    font-size: 0.95rem;
+    letter-spacing: 0.05rem;
+}
+
+#footer p {
+    margin: 0.5rem 0;
+    opacity: 0.85;
+}
+
+#footer p:first-child {
+    font-weight: 500;
+}
+
+/* Footer themes */
+.standard #footer {
+    border-top-color: rgba(247, 226, 223, 0.3);
+}
+
+.light #footer {
+    border-top-color: rgba(26, 21, 14, 0.2);
+}
+
+.darker #footer {
+    border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive footer */
+@media only screen and (max-width: 600px) {
+    #footer {
+        padding: 1.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    #footer p {
+        margin: 0.35rem 0;
     }
 }
